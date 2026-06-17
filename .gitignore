@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Frontend
+mess-management-frontend/node_modules/
+mess-management-frontend/dist/
+mess-management-frontend/.env
+mess-management-frontend/.env.local
+
+# Backend (Maven/Java)
+mess-management-backend/target/
+mess-management-backend/.classpath
+mess-management-backend/.project
+mess-management-backend/.settings/
+mess-management-backend/uploads/*
+!mess-management-backend/uploads/.gitkeep
