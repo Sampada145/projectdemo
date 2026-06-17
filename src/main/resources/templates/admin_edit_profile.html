@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Admin Profile - MediPrime</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--p:#3B82F6;
+--pd:#1D4ED8;
+--pl:#DBEAFE;
+--dark:#0F172A;
+--bg:#F1F5F9;
+--white:#fff;
+--border:#E2E8F0;
+--text:#1E293B;
+--muted:#64748B;
+--sw:256px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
+/* Sidebar */
+.sb{
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+width:var(--sw);
+background:var(--dark);
+display:flex;
+flex-direction:column;
+}
+
+.sb-brand{
+display:flex;
+align-items:center;
+gap:10px;
+padding:20px 18px;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.sb-brand-ic{
+width:34px;
+height:34px;
+border-radius:9px;
+background:var(--p);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+}
+
+.sb-brand-nm{
+font-size:16px;
+font-weight:800;
+color:#fff;
+}
+
+.sb-brand-tg{
+font-size:10px;
+color:rgba(255,255,255,.35);
+}
+
+.sb-user{
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px 18px;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.sb-av{
+width:36px;
+height:36px;
+border-radius:9px;
+background:linear-gradient(135deg,#6366F1,#4F46E5);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+}
+
+.sb-un{
+font-size:13px;
+font-weight:600;
+color:#fff;
+}
+
+.sb-ur{
+font-size:10px;
+color:rgba(255,255,255,.4);
+text-transform:uppercase;
+}
+
+.sb-nav{
+list-style:none;
+padding:8px 10px;
+flex:1;
+}
+
+.sb-nav .nl{
+font-size:10px;
+font-weight:700;
+text-transform:uppercase;
+color:rgba(255,255,255,.25);
+padding:10px;
+}
+
+.sb-nav li a{
+display:flex;
+align-items:center;
+gap:10px;
+padding:9px 11px;
+border-radius:9px;
+color:rgba(255,255,255,.55);
+text-decoration:none;
+margin-bottom:2px;
+}
+
+.sb-nav li a:hover{
+background:rgba(255,255,255,.08);
+color:#fff;
+}
+
+.sb-nav li a.active{
+background:var(--p);
+color:#fff;
+}
+
+.sb-ft{
+padding:10px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.sb-ft a{
+display:flex;
+align-items:center;
+gap:10px;
+padding:9px 11px;
+border-radius:9px;
+color:rgba(255,255,255,.45);
+text-decoration:none;
+}
+
+/* Main */
+.mw{
+margin-left:var(--sw);
+min-height:100vh;
+}
+
+.tb{
+height:60px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 26px;
+border-bottom:1px solid var(--border);
+}
+
+.pg-ttl{
+font-size:16px;
+font-weight:700;
+}
+
+.tb-tag{
+background:var(--pl);
+color:var(--pd);
+padding:4px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+}
+
+.ca{
+padding:24px;
+}
+
+.fm-card{
+background:#fff;
+border-radius:14px;
+box-shadow:0 1px 3px rgba(0,0,0,.08);
+overflow:hidden;
+max-width:850px;
+margin:auto;
+}
+
+.fm-hdr{
+background:linear-gradient(135deg,#0F172A,#1E3A5F);
+padding:24px 28px;
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.fm-hdr-av{
+width:56px;
+height:56px;
+border-radius:14px;
+background:rgba(255,255,255,.15);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:800;
+color:#fff;
+}
+
+.fm-hdr-nm{
+font-size:18px;
+font-weight:800;
+color:#fff;
+}
+
+.fm-hdr-sub{
+font-size:12px;
+color:rgba(255,255,255,.6);
+}
+
+.fm-body{
+padding:28px;
+}
+
+.fld{
+margin-bottom:18px;
+}
+
+.fld label{
+display:block;
+font-size:12px;
+font-weight:700;
+color:var(--muted);
+margin-bottom:6px;
+text-transform:uppercase;
+}
+
+.fld input{
+width:100%;
+padding:10px 14px;
+border:1.5px solid var(--border);
+border-radius:9px;
+}
+
+.fld input:focus{
+outline:none;
+border-color:var(--p);
+}
+
+.btn-sv{
+padding:11px 24px;
+background:linear-gradient(135deg,var(--p),var(--pd));
+color:#fff;
+border:none;
+border-radius:9px;
+font-weight:600;
+}
+
+.btn-cn{
+padding:11px 24px;
+background:#E2E8F0;
+color:#1E293B;
+border-radius:9px;
+text-decoration:none;
+margin-left:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sb">
+<div class="sb-brand">
+<div class="sb-brand-ic"><i class="fas fa-hospital-alt"></i></div>
+<div>
+<div class="sb-brand-nm">MediPrime</div>
+<div class="sb-brand-tg">Admin Panel</div>
+</div>
+</div>
+
+<div class="sb-user">
+<div class="sb-av"><i class="fas fa-user-shield"></i></div>
+<div>
+<div class="sb-un" th:text="${admin.name}">Admin</div>
+<div class="sb-ur">Administrator</div>
+</div>
+</div>
+
+<ul class="sb-nav">
+<li class="nl">Main Menu</li>
+<li><a href="/SPRING/dashboard"><i class="fas fa-tachometer-alt"></i>Dashboard</a></li>
+<li><a href="/SPRING/pendingDoctors"><i class="fas fa-user-md"></i>Doctors</a></li>
+<li><a href="/SPRING/pendingPharmacists"><i class="fas fa-pills"></i>Pharmacists</a></li>
+<li><a href="/SPRING/allAppointments"><i class="fas fa-calendar-check"></i>Appointments</a></li>
+
+<li class="nl">Account</li>
+<li><a href="/SPRING/admin-profile" class="active"><i class="fas fa-user"></i>Profile</a></li>
+</ul>
+
+<div class="sb-ft">
+<a href="/SPRING/adminlogout">
+<i class="fas fa-sign-out-alt"></i>Logout
+</a>
+</div>
+</div>
+
+<div class="mw">
+
+<div class="tb">
+<h4 class="pg-ttl">
+<i class="fas fa-edit" style="color:#3B82F6;margin-right:8px;"></i>
+Edit Admin Profile
+</h4>
+
+<span class="tb-tag">Profile</span>
+</div>
+
+<div class="ca">
+
+<div class="fm-card">
+
+<div class="fm-hdr">
+<div class="fm-hdr-av" th:text="${admin.name.charAt(0)}">A</div>
+
+<div>
+<div class="fm-hdr-nm" th:text="${admin.name}">Administrator</div>
+<div class="fm-hdr-sub">Update your profile information</div>
+</div>
+</div>
+
+<div class="fm-body">
+
+<form th:action="@{/admin-update-profile}"
+      method="post"
+      th:object="${admin}">
+
+<input type="hidden" th:field="*{id}">
+
+<div class="row">
+
+<div class="col-md-6">
+<div class="fld">
+<label>Full Name</label>
+<input type="text" th:field="*{name}" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="fld">
+<label>Username</label>
+<input type="text" th:field="*{username}" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="fld">
+<label>Email Address</label>
+<input type="email" th:field="*{email}" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="fld">
+<label>Contact Number</label>
+<input type="text" th:field="*{contact}" required>
+</div>
+</div>
+
+</div>
+
+<div style="margin-top:24px;">
+<button type="submit" class="btn-sv">
+<i class="fas fa-save"></i> Update Profile
+</button>
+
+<a href="/SPRING/admin-profile" class="btn-cn">
+<i class="fas fa-times"></i> Cancel
+</a>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
+

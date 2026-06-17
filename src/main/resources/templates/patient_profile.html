@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Profile - MediPrime</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#3B82F6;--pd:#1D4ED8;--pl:#EFF6FF;--dark:#0F172A;--bg:#F1F5F9;--white:#fff;--border:#E2E8F0;--text:#1E293B;--muted:#64748B;--sw:256px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
+.sb{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--dark);display:flex;flex-direction:column;z-index:200;overflow-y:auto;}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:20px 18px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.sb-brand-ic{width:34px;height:34px;border-radius:9px;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0;}
+.sb-brand-nm{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.3px;}
+.sb-brand-tg{font-size:10px;color:rgba(255,255,255,.35);margin-top:-2px;}
+.sb-user{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);}
+.sb-av{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#8B5CF6,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0;}
+.sb-un{font-size:13px;font-weight:600;color:#fff;}
+.sb-ur{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;}
+.sb-nav{list-style:none;padding:8px 10px;flex:1;margin:0;}
+.sb-nav .nl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.25);padding:10px 10px 4px;}
+.sb-nav li a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;font-weight:500;transition:all .15s;margin-bottom:1px;}
+.sb-nav li a i{width:15px;font-size:13px;flex-shrink:0;}
+.sb-nav li a:hover{background:rgba(255,255,255,.07);color:#fff;}
+.sb-nav li a.active{background:var(--p);color:#fff;}
+.sb-ft{padding:10px;border-top:1px solid rgba(255,255,255,.06);}
+.sb-ft a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:rgba(255,255,255,.45);text-decoration:none;font-size:13px;font-weight:500;transition:all .15s;}
+.sb-ft a:hover{background:rgba(239,68,68,.12);color:#EF4444;}
+.mw{margin-left:var(--sw);min-height:100vh;display:flex;flex-direction:column;}
+.tb{background:var(--white);border-bottom:1px solid var(--border);padding:0 26px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.pg-ttl{font-size:16px;font-weight:700;color:var(--text);margin:0;}
+.tb-tag{background:var(--pl);color:var(--p);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+.ca{padding:22px 26px;flex:1;}
+.pf-card{background:var(--white);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;max-width:700px;margin:0 auto;}
+.pf-hdr{background:linear-gradient(135deg,#4F46E5,#7C3AED);padding:32px;text-align:center;}
+.pf-av{width:80px;height:80px;border-radius:20px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;margin:0 auto 12px;}
+.pf-nm{font-size:20px;font-weight:800;color:#fff;}
+.pf-role{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
+.pf-body{padding:28px;}
+.pf-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.pf-row:last-child{border-bottom:none;}
+.pf-ic{width:38px;height:38px;border-radius:10px;background:var(--pl);display:flex;align-items:center;justify-content:center;color:var(--p);font-size:15px;flex-shrink:0;}
+.pf-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.pf-val{font-size:14px;font-weight:600;color:var(--text);margin-top:2px;}
+.btn-edit{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;}
+.btn-edit:hover{opacity:.9;color:#fff;}
+</style>
+</head>
+<body>
+<div class="sb">
+  <div class="sb-brand">
+    <div class="sb-brand-ic"><i class="fas fa-hospital-alt"></i></div>
+    <div><div class="sb-brand-nm">MediPrime</div><div class="sb-brand-tg">Patient Panel</div></div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av"><i class="fas fa-user" style="font-size:13px;"></i></div>
+    <div><div class="sb-un" th:text="${patient.name}">Patient</div><div class="sb-ur">Patient</div></div>
+  </div>
+  <ul class="sb-nav">
+    <li class="nl">Main Menu</li>
+    <li><a href="/SPRING/patientDashboard"><i class="fas fa-tachometer-alt"></i>Dashboard</a></li>
+    <li><a href="/SPRING/takeAppointment"><i class="fas fa-calendar-plus"></i>Book Appointment</a></li>
+    <li><a href="/SPRING/doctorslist"><i class="fas fa-stethoscope"></i>Find Doctors</a></li>
+    <li><a href="/SPRING/myPrescriptions"><i class="fas fa-file-medical-alt"></i>My Prescriptions</a></li>
+    <li class="nl">Account</li>
+    <li><a href="#" class="active"><i class="fas fa-user"></i>My Profile</a></li>
+  </ul>
+  <div class="sb-ft"><a href="/SPRING/Patlogout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+</div>
+
+<div class="mw">
+  <div class="tb">
+    <h4 class="pg-ttl"><i class="fas fa-user" style="color:var(--p);margin-right:8px;"></i>Patient Profile</h4>
+    <span class="tb-tag">Profile</span>
+  </div>
+  <div class="ca">
+    <div class="pf-card">
+      <div class="pf-hdr">
+        <div class="pf-av" th:text="${patient.name.charAt(0)}">P</div>
+        <div class="pf-nm" th:text="${patient.name}">Patient Name</div>
+        <div class="pf-role">Patient</div>
+      </div>
+      <div class="pf-body">
+        <div class="pf-row">
+          <div class="pf-ic"><i class="fas fa-user"></i></div>
+          <div><div class="pf-lbl">Full Name</div><div class="pf-val" th:text="${patient.name}"></div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-ic"><i class="fas fa-envelope"></i></div>
+          <div><div class="pf-lbl">Email Address</div><div class="pf-val" th:text="${patient.email}"></div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-ic"><i class="fas fa-phone"></i></div>
+          <div><div class="pf-lbl">Contact Number</div><div class="pf-val" th:text="${patient.contact}"></div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-ic"><i class="fas fa-birthday-cake"></i></div>
+          <div><div class="pf-lbl">Age</div><div class="pf-val" th:text="${patient.age} + ' years'"></div></div>
+        </div>
+        <div style="margin-top:24px;text-align:center;">
+          <a href="/SPRING/edit-profile" class="btn-edit"><i class="fas fa-edit"></i>Edit Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

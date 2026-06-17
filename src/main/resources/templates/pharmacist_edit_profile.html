@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile - MediPrime</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--p:#8B5CF6;
+--pd:#7C3AED;
+--pl:#F3E8FF;
+--dark:#0F172A;
+--bg:#F1F5F9;
+--white:#fff;
+--border:#E2E8F0;
+--text:#1E293B;
+--muted:#64748B;
+--sw:256px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
+.sb{
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+width:var(--sw);
+background:var(--dark);
+display:flex;
+flex-direction:column;
+z-index:100;
+}
+
+.sb-brand{
+display:flex;
+align-items:center;
+gap:10px;
+padding:20px;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.sb-brand-ic{
+width:34px;
+height:34px;
+border-radius:9px;
+background:var(--p);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+}
+
+.sb-brand-nm{
+font-weight:800;
+color:#fff;
+}
+
+.sb-brand-tg{
+font-size:11px;
+color:rgba(255,255,255,.4);
+}
+
+.sb-user{
+padding:18px;
+display:flex;
+gap:10px;
+align-items:center;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.sb-av{
+width:40px;
+height:40px;
+border-radius:10px;
+background:linear-gradient(135deg,var(--p),var(--pd));
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+}
+
+.sb-un{
+color:#fff;
+font-weight:600;
+}
+
+.sb-ur{
+font-size:11px;
+color:rgba(255,255,255,.4);
+}
+
+.sb-nav{
+list-style:none;
+padding:10px;
+flex:1;
+}
+
+.sb-nav li a{
+display:flex;
+gap:10px;
+padding:10px;
+border-radius:8px;
+color:rgba(255,255,255,.65);
+text-decoration:none;
+margin-bottom:4px;
+}
+
+.sb-nav li a:hover,
+.sb-nav li a.active{
+background:var(--p);
+color:#fff;
+}
+
+.sb-ft{
+padding:10px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+
+.sb-ft a{
+display:block;
+padding:10px;
+color:#fff;
+text-decoration:none;
+}
+
+.mw{
+margin-left:var(--sw);
+min-height:100vh;
+}
+
+.tb{
+height:65px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 25px;
+border-bottom:1px solid var(--border);
+}
+
+.pg-ttl{
+font-size:18px;
+font-weight:700;
+}
+
+.tb-tag{
+background:var(--pl);
+color:var(--pd);
+padding:6px 14px;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+}
+
+.ca{
+padding:25px;
+}
+
+.fm-card{
+background:#fff;
+border-radius:16px;
+overflow:hidden;
+max-width:850px;
+margin:auto;
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.fm-hdr{
+background:linear-gradient(135deg,var(--p),var(--pd));
+padding:25px;
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.fm-hdr-av{
+width:60px;
+height:60px;
+border-radius:14px;
+background:rgba(255,255,255,.2);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:700;
+color:#fff;
+}
+
+.fm-hdr-nm{
+font-size:20px;
+font-weight:700;
+color:#fff;
+}
+
+.fm-hdr-sub{
+color:rgba(255,255,255,.7);
+font-size:13px;
+}
+
+.fm-body{
+padding:30px;
+}
+
+.fld{
+margin-bottom:18px;
+}
+
+.fld label{
+font-size:12px;
+font-weight:700;
+color:var(--muted);
+display:block;
+margin-bottom:6px;
+text-transform:uppercase;
+}
+
+.fld input{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:10px;
+}
+
+.fld input:focus{
+outline:none;
+border-color:var(--p);
+}
+
+.btn-sv{
+background:linear-gradient(135deg,var(--p),var(--pd));
+border:none;
+color:#fff;
+padding:12px 24px;
+border-radius:10px;
+font-weight:600;
+}
+
+.btn-cn{
+background:#E2E8F0;
+color:#1E293B;
+padding:12px 24px;
+border-radius:10px;
+text-decoration:none;
+margin-left:10px;
+font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="sb">
+
+<div class="sb-brand">
+<div class="sb-brand-ic">
+<i class="fas fa-pills"></i>
+</div>
+<div>
+<div class="sb-brand-nm">MediPrime</div>
+<div class="sb-brand-tg">Pharmacist Panel</div>
+</div>
+</div>
+
+<div class="sb-user">
+<div class="sb-av">
+<i class="fas fa-user"></i>
+</div>
+<div>
+<div class="sb-un" th:text="${pharmacist.name}"></div>
+<div class="sb-ur">Pharmacist</div>
+</div>
+</div>
+
+<ul class="sb-nav">
+<li><a href="/SPRING/pharmacistDashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+<li><a href="/SPRING/medicines"><i class="fas fa-capsules"></i> Medicines</a></li>
+<li><a href="/SPRING/viewOrders"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+<li><a href="/SPRING/pharmacistprofile" class="active"><i class="fas fa-user"></i> Profile</a></li>
+</ul>
+
+<div class="sb-ft">
+<a href="/SPRING/pharmacistLogout">
+<i class="fas fa-sign-out-alt"></i> Logout
+</a>
+</div>
+
+</div>
+
+<div class="mw">
+
+<div class="tb">
+<h4 class="pg-ttl">Edit Pharmacist Profile</h4>
+<span class="tb-tag">Profile</span>
+</div>
+
+<div class="ca">
+
+<div class="fm-card">
+
+<div class="fm-hdr">
+<div class="fm-hdr-av"
+     th:text="${pharmacist.name.charAt(0)}">P</div>
+
+<div>
+<div class="fm-hdr-nm"
+     th:text="${pharmacist.name}"></div>
+<div class="fm-hdr-sub">
+Update your profile information
+</div>
+</div>
+</div>
+
+<div class="fm-body">
+
+<form action="/SPRING/update-pharmacist-profile"
+      method="post">
+
+
+
+<div class="row">
+
+<div class="col-md-6">
+<div class="fld">
+<label>Full Name</label>
+<input type="text"
+       name="name"
+       th:value="${pharmacist.name}">
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="fld">
+<label>Email</label>
+<input type="email"
+       name="email"
+       th:value="${pharmacist.email}">
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="fld">
+<label>Contact</label>
+<input type="text"
+       name="contact"
+       th:value="${pharmacist.contact}">
+</div>
+</div>
+
+
+<div class="col-12">
+<div class="fld">
+<label>License Number</label>
+<input type="text"
+       name="license"
+       th:value="${pharmacist.license}">
+</div>
+</div>
+
+</div>
+
+<button type="submit" class="btn-sv">
+<i class="fas fa-save"></i>
+Update Profile
+</button>
+
+<a href="/SPRING/pharmacistprofile"
+   class="btn-cn">
+Cancel
+</a>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logged Out - MediPrime</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#F1F5F9;display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.lo-card{background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.1);padding:50px 40px;text-align:center;max-width:400px;width:90%;}
+.lo-ic{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;margin:0 auto 24px;}
+.lo-ttl{font-size:22px;font-weight:800;color:#1E293B;margin-bottom:8px;}
+.lo-sub{font-size:14px;color:#64748B;margin-bottom:32px;line-height:1.5;}
+.btn-pri{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:10px;transition:opacity .15s;}
+.btn-pri:hover{opacity:.9;color:#fff;}
+.btn-sec{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;background:#F1F5F9;color:#1E293B;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all .15s;}
+.btn-sec:hover{background:#E2E8F0;color:#1E293B;}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:28px;}
+.brand-ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;}
+.brand-nm{font-size:18px;font-weight:800;color:#1E293B;}
+</style>
+</head>
+<body>
+<div class="lo-card">
+  <div class="brand">
+    <div class="brand-ic"><i class="fas fa-hospital-alt"></i></div>
+    <div class="brand-nm">MediPrime</div>
+  </div>
+  <div class="lo-ic"><i class="fas fa-sign-out-alt"></i></div>
+  <div class="lo-ttl">You've Been Logged Out</div>
+  <div class="lo-sub">Thank you for using MediPrime Patient Portal. Your session has been securely ended.</div>
+  <a href="/SPRING/patient" class="btn-pri"><i class="fas fa-sign-in-alt"></i>Login Again</a>
+  <a href="/SPRING" class="btn-sec"><i class="fas fa-home"></i>Go to Home</a>
+</div>
+</body>
+</html>

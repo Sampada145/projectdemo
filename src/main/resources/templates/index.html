@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediPrime - Smart Healthcare System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#3B82F6;--primary-d:#1D4ED8;--primary-l:#EFF6FF;--success:#10B981;--dark:#0F172A;--bg:#F1F5F9;--white:#fff;--border:#E2E8F0;--text:#1E293B;--muted:#64748B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+.mp-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between;transition:all .3s;}
+.mp-nav.scrolled{background:rgba(15,23,42,.97);backdrop-filter:blur(12px);box-shadow:0 1px 20px rgba(0,0,0,.3);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;}
+.nav-logo-text{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:var(--primary);color:#fff!important;padding:8px 18px;border-radius:8px;font-weight:600!important;}
+.nav-cta:hover{background:var(--primary-d)!important;}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 50%,#0F172A 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 70%);top:-200px;right:-200px;}
+.hero::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.07) 0%,transparent 70%);bottom:-100px;left:-100px;}
+.hero-content{position:relative;z-index:1;max-width:780px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:rgba(255,255,255,.9);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;margin-bottom:28px;letter-spacing:.3px;}
+.hero-badge i{color:#60A5FA;font-size:12px;}
+.hero h1{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;letter-spacing:-1px;}
+.hero h1 span{background:linear-gradient(135deg,#60A5FA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.65);margin-bottom:40px;line-height:1.7;max-width:560px;margin-left:auto;margin-right:auto;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-hero-primary{background:var(--primary);color:#fff;padding:13px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:all .2s;border:none;cursor:pointer;}
+.btn-hero-primary:hover{background:var(--primary-d);color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.4);}
+.btn-hero-secondary{background:rgba(255,255,255,.08);color:#fff;padding:13px 28px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:all .2s;border:1px solid rgba(255,255,255,.15);}
+.btn-hero-secondary:hover{background:rgba(255,255,255,.14);color:#fff;}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat-val{font-size:28px;font-weight:800;color:#fff;display:block;}
+.hero-stat-lbl{font-size:12px;color:rgba(255,255,255,.5);font-weight:500;margin-top:2px;}
+
+/* PORTALS */
+.portals-section{background:#fff;padding:90px 20px;}
+.section-badge{display:inline-block;background:var(--primary-l);color:var(--primary);padding:5px 14px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;}
+.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--dark);margin-bottom:12px;letter-spacing:-.5px;}
+.section-sub{font-size:15px;color:var(--muted);max-width:500px;margin:0 auto 50px;line-height:1.6;}
+.portal-card{background:#fff;border-radius:18px;padding:32px 28px;text-align:center;transition:all .25s;border:1.5px solid var(--border);cursor:pointer;text-decoration:none;display:block;}
+.portal-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.1);border-color:transparent;}
+.portal-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;}
+.portal-card h4{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.portal-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px;}
+.portal-link{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:center;}
+.pc-admin .portal-icon{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);color:#7C3AED;}
+.pc-admin:hover{box-shadow:0 20px 40px rgba(124,58,237,.12);}
+.pc-admin .portal-link{color:#7C3AED;}
+.pc-doctor .portal-icon{background:linear-gradient(135deg,#D1FAE5,#A7F3D0);color:#059669;}
+.pc-doctor:hover{box-shadow:0 20px 40px rgba(5,150,105,.12);}
+.pc-doctor .portal-link{color:#059669;}
+.pc-patient .portal-icon{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);color:#2563EB;}
+.pc-patient:hover{box-shadow:0 20px 40px rgba(37,99,235,.12);}
+.pc-patient .portal-link{color:#2563EB;}
+.pc-pharma .portal-icon{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#D97706;}
+.pc-pharma:hover{box-shadow:0 20px 40px rgba(217,119,6,.12);}
+.pc-pharma .portal-link{color:#D97706;}
+
+/* ABOUT */
+.about-section{background:var(--bg);padding:90px 20px;}
+.about-img{border-radius:20px;width:100%;height:420px;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.12);}
+.about-badge-wrap{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.about-feat{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.about-feat-icon{width:40px;height:40px;border-radius:10px;background:var(--primary-l);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:16px;flex-shrink:0;}
+.about-feat-txt h5{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.about-feat-txt p{font-size:13px;color:var(--muted);margin:0;line-height:1.5;}
+
+/* SERVICES */
+.services-section{background:#fff;padding:90px 20px;}
+.svc-card{background:var(--bg);border-radius:16px;padding:28px;text-align:center;border:1px solid var(--border);transition:all .2s;}
+.svc-card:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-3px);}
+.svc-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin:0 auto 16px;}
+.svc-card h5{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.svc-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0;}
+
+/* FOOTER */
+.footer{background:var(--dark);color:rgba(255,255,255,.6);padding:60px 20px 30px;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.footer-logo-icon{width:34px;height:34px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;}
+.footer-logo-txt{font-size:16px;font-weight:800;color:#fff;}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:0;}
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:40px 0 24px;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:10px;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:12px;transition:color .2s;}
+.footer-links a:hover{color:rgba(255,255,255,.8);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{opacity:0;animation:fadeUp .6s ease forwards;}
+.delay-1{animation-delay:.1s;} .delay-2{animation-delay:.2s;} .delay-3{animation-delay:.3s;} .delay-4{animation-delay:.4s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="mp-nav" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-hospital-alt"></i></div>
+    <span class="nav-logo-text">MediPrime</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portals">Portals</a>
+    <a href="#portals" class="nav-cta">Login Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <div class="hero-badge"><i class="fas fa-circle-check"></i> Trusted by 10,000+ patients</div>
+    <h1>Smart <span>Healthcare</span><br>Made Simple</h1>
+    <p class="hero-sub">Book appointments, manage prescriptions, and connect with doctors — all in one seamless platform.</p>
+    <div class="hero-btns">
+      <a href="#portals" class="btn-hero-primary"><i class="fas fa-sign-in-alt me-2"></i>Get Started</a>
+      <a href="#about" class="btn-hero-secondary"><i class="fas fa-play-circle me-2"></i>Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat delay-1 fade-up">
+        <span class="hero-stat-val">500+</span>
+        <span class="hero-stat-lbl">Expert Doctors</span>
+      </div>
+      <div class="hero-stat delay-2 fade-up">
+        <span class="hero-stat-val">10K+</span>
+        <span class="hero-stat-lbl">Patients Served</span>
+      </div>
+      <div class="hero-stat delay-3 fade-up">
+        <span class="hero-stat-val">99%</span>
+        <span class="hero-stat-lbl">Satisfaction Rate</span>
+      </div>
+      <div class="hero-stat delay-4 fade-up">
+        <span class="hero-stat-val">24/7</span>
+        <span class="hero-stat-lbl">Support Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTALS -->
+<section class="portals-section" id="portals">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-badge">Portals</span>
+      <h2 class="section-title">Choose Your Portal</h2>
+      <p class="section-sub">Select your role to access the right dashboard tailored for your needs.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-3 col-sm-6">
+        <a href="/SPRING/admin" class="portal-card pc-admin">
+          <div class="portal-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Admin Portal</h4>
+          <p>Manage doctors, pharmacists, and oversee all hospital operations.</p>
+          <div class="portal-link"><span>Sign In</span><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <a href="/SPRING/doctor-api/doctor-login" class="portal-card pc-doctor">
+          <div class="portal-icon"><i class="fas fa-user-md"></i></div>
+          <h4>Doctor Portal</h4>
+          <p>View appointments, consult patients, and manage prescriptions.</p>
+          <div class="portal-link"><span>Sign In</span><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <a href="/SPRING/patient" class="portal-card pc-patient">
+          <div class="portal-icon"><i class="fas fa-user"></i></div>
+          <h4>Patient Portal</h4>
+          <p>Book appointments, view prescriptions, and track your health.</p>
+          <div class="portal-link"><span>Sign In</span><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <a href="/SPRING/pharm" class="portal-card pc-pharma">
+          <div class="portal-icon"><i class="fas fa-pills"></i></div>
+          <h4>Pharmacy Portal</h4>
+          <p>Manage medicine inventory and process patient prescriptions.</p>
+          <div class="portal-link"><span>Sign In</span><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" class="about-img" alt="Healthcare">
+      </div>
+      <div class="col-lg-7">
+        <span class="section-badge">About Us</span>
+        <h2 class="section-title" style="text-align:left;">Advanced Healthcare<br>with Technology</h2>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:28px;">MediPrime is a comprehensive digital hospital management system designed to streamline patient care, doctor consultations, pharmacy operations, and administrative tasks — all under one roof.</p>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="about-feat-txt"><h5>Smart Appointment Booking</h5><p>Book appointments with verified doctors in seconds, with real-time availability.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-file-medical-alt"></i></div>
+          <div class="about-feat-txt"><h5>Digital Prescriptions</h5><p>Doctors issue digital prescriptions directly processed by the pharmacy team.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-shield-virus"></i></div>
+          <div class="about-feat-txt"><h5>Secure & Private</h5><p>All patient data is protected with enterprise-grade security and access control.</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-headset"></i></div>
+          <div class="about-feat-txt"><h5>24/7 Support</h5><p>Round-the-clock support to ensure continuous and uninterrupted care.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-badge">Services</span>
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-sub">A complete suite of healthcare services designed to serve every stakeholder in the hospital ecosystem.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-blue"><i class="fas fa-stethoscope"></i></div>
+          <h5>Expert Doctors</h5>
+          <p>Access a network of verified specialists across all major medical disciplines.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-green"><i class="fas fa-capsules"></i></div>
+          <h5>Digital Pharmacy</h5>
+          <p>Integrated pharmacy module for seamless prescription fulfilment and inventory management.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-orange"><i class="fas fa-calendar-alt"></i></div>
+          <h5>Easy Appointments</h5>
+          <p>Flexible scheduling with multiple time slots and instant confirmation.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-purple"><i class="fas fa-file-medical-alt"></i></div>
+          <h5>Health Records</h5>
+          <p>Centralized digital records accessible anytime by authorized personnel.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-red"><i class="fas fa-bell"></i></div>
+          <h5>Low Stock Alerts</h5>
+          <p>Automated pharmacy alerts for expiring or low-stock medicines.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="svc-card">
+          <div class="svc-icon ic-cyan"><i class="fas fa-user-shield"></i></div>
+          <h5>Role-Based Access</h5>
+          <p>Secure, role-specific portals for admins, doctors, patients, and pharmacists.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="text-center mt-4">
+    <h5>Our Location</h5>
+
+<a href="https://maps.app.goo.gl/A6SvLk2WyP2f2v4S8"
+   target="_blank"
+   class="btn btn-primary"
+   style="margin-bottom:50px;">
+   <i class="fas fa-map-marker-alt"></i> View Location
+</a></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-hospital-alt"></i></div>
+          <span class="footer-logo-txt">MediPrime</span>
+        </div>
+        <p class="footer-tagline">Smart Healthcare. Simplified.</p>
+      </div>
+      <div class="col-md-2">
+        <p style="color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;">Portals</p>
+        <div class="d-flex flex-column gap-2">
+          <a href="/SPRING/admin" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;">Admin</a>
+          <a href="/SPRING/doctor-api/doctor-login" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;">Doctor</a>
+          <a href="/SPRING/patient" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;">Patient</a>
+          <a href="/SPRING/pharm" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;">Pharmacy</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <p style="color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;">Services</p>
+        <div class="d-flex flex-column gap-2">
+          <span style="color:rgba(255,255,255,.5);font-size:13px;">Appointment Booking</span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px;">Digital Pharmacy</span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px;">Health Records</span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px;">24/7 Support</span>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <p style="color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;">Contact</p>
+        <div class="d-flex flex-column gap-2">
+          <span style="color:rgba(255,255,255,.5);font-size:13px;"><i class="fas fa-envelope me-2"></i>support@mediprime.com</span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px;"><i class="fas fa-phone me-2"></i>+1 800 MED PRIME</span>
+          <span style="color:rgba(255,255,255,.5);font-size:13px;"><i class="fas fa-map-marker-alt me-2"></i>Medical District, NY</span>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2026 MediPrime Hospital. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Sticky nav on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
