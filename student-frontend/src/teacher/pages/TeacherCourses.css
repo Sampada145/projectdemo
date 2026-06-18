@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════
+   TeacherCourses.css
+   All classes prefixed with "tc-" to
+   avoid conflicts with Bootstrap / globals
+═══════════════════════════════════════ */
+
+/* ── PAGE WRAPPER ── */
+.tc-page {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+  background: #f4f6fb;
+  min-height: 100vh;
+}
+
+/* ── TITLE ── */
+.tc-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 1.5rem 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid #3b82f6;
+  letter-spacing: -0.01em;
+}
+
+/* ── EMPTY STATE ── */
+.tc-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: #f1f5f9;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* ══════════════════════════════
+   COURSE CARD
+══════════════════════════════ */
+.tc-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e8edf5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.tc-card-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+/* Course name */
+.tc-course-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.45rem 0;
+  line-height: 1.4;
+}
+
+/* Description */
+.tc-course-desc {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 0.6rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Price */
+.tc-course-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 1rem 0;
+}
+
+.tc-course-price strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Batches heading */
+.tc-batches-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 0.65rem 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* ══════════════════════════════
+   BATCH LIST
+══════════════════════════════ */
+.tc-batch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tc-batch-item {
+  background: #f8faff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tc-batch-item:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.tc-batch-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.tc-batch-item span {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.tc-batch-rating {
+  font-size: 0.8rem !important;
+  color: #f59e0b !important;
+  font-weight: 600;
+}
+
+/* No batches */
+.tc-no-batches {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 599px) {
+  .tc-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .tc-title {
+    font-size: 1.25rem;
+  }
+
+  .tc-card-body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .tc-course-name {
+    font-size: 1rem;
+  }
+
+  .tc-batch-item {
+    padding: 0.65rem 0.85rem;
+  }
+}

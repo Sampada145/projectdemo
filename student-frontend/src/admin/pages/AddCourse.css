@@ -1,0 +1,368 @@
+/* AddCourse.css - Modern & Responsive */
+
+/* Page Container */
+.add-course-page {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.add-course-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Header */
+.page-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #eef2f6;
+  background: #ffffff;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0a2b3e;
+  letter-spacing: -0.3px;
+  border-left: 4px solid #4f46e5;
+  padding-left: 1rem;
+}
+
+/* Two Column Layout */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Form Section */
+.form-section {
+  background: white;
+}
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #1e2f3e;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.required {
+  color: #e11d48;
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: #ffffff;
+  font-family: inherit;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color: #e11d48;
+  background-color: #fff5f5;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.error-message {
+  color: #e11d48;
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Row for Price + Image URL */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+/* Batch Boxes */
+.batch-box {
+  background: #f9fafb;
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #eef2f6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.batch-box input {
+  background: white;
+  border-radius: 14px;
+}
+
+/* Batch Buttons */
+.add-batch-btn {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px dashed #3b82f6;
+  padding: 0.6rem 1.2rem;
+  border-radius: 40px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: fit-content;
+}
+
+.add-batch-btn:hover {
+  background: #dbeafe;
+  border-style: solid;
+}
+
+.remove-batch-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-start;
+}
+
+.remove-batch-btn:hover {
+  background: #fecaca;
+}
+
+/* Form Actions (Submit & Reset) */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.form-actions button[type="submit"] {
+  background: #4f46e5;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.form-actions button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-actions button[type="button"] {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.form-actions button[type="button"]:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Preview Section (Right Side) */
+.preview-section {
+  background: #fafcff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  border: 1px solid #eef3fa;
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.preview-section h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 1.2rem 0;
+  color: #0f2f40;
+  border-left: 4px solid #4f46e5;
+  padding-left: 0.75rem;
+}
+
+.preview-section img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  border: 1px solid #e2edf7;
+  object-fit: contain;
+  max-height: 180px;
+  background: #f8fafc;
+}
+
+.preview-section h4 {
+  font-size: 1.2rem;
+  margin: 0.75rem 0 0.5rem;
+  color: #0a2b3e;
+  font-weight: 600;
+}
+
+.preview-section p {
+  color: #2c4b66;
+  line-height: 1.5;
+  margin: 0.5rem 0;
+}
+
+.preview-section > p:last-of-type {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f5c3e;
+  background: #e6f7ef;
+  display: inline-block;
+  padding: 0.2rem 1rem;
+  border-radius: 40px;
+}
+
+.preview-section div {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.preview-section div strong {
+  color: #0f2f40;
+  font-size: 0.9rem;
+}
+
+.preview-section div p {
+  margin: 0.2rem 0;
+  font-size: 0.8rem;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .add-course-page {
+    padding: 1rem;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    padding: 1.2rem;
+  }
+
+  .form-section {
+    order: 2;
+  }
+
+  .preview-section {
+    position: static;
+    order: 1;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .page-header {
+    padding: 1rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-section {
+    padding: 0;
+  }
+
+  .batch-box {
+    padding: 1rem;
+  }
+
+  .add-batch-btn,
+  .remove-batch-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .preview-section {
+    padding: 1rem;
+  }
+
+  .preview-section h3 {
+    font-size: 1.2rem;
+  }
+}

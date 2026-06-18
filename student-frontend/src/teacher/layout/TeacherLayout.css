@@ -1,0 +1,18 @@
+/* TeacherLayout.css */
+
+.teacher-container {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.teacher-body {
+  display: flex;
+  min-height: calc(100vh - 80px);
+}
+
+.teacher-content {
+  flex: 1;
+  padding: 24px;
+  background: #f8fafc;
+  overflow-y: auto;
+}

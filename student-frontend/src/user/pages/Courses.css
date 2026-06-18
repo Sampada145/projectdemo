@@ -1,0 +1,420 @@
+/* ═══════════════════════════════════════
+   Courses.css
+═══════════════════════════════════════ */
+
+/* ── WRAPPER ── */
+.courses-wrapper {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+  background: #f4f6fb;
+  min-height: 100vh;
+}
+
+/* ── TITLE ── */
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+  padding-left: 0.85rem;
+  border-left: 3px solid #3b82f6;
+  letter-spacing: -0.01em;
+}
+
+/* ── GRID ── */
+.courses-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .courses-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── CARD ── */
+.course-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e8edf5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+/* ── IMAGE BOX ── */
+.image-box {
+  width: 100%;
+  height: 160px;
+  background: #f0f4fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #e8edf5;
+  flex-shrink: 0;
+}
+
+.image-box img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.course-card:hover .image-box img {
+  transform: scale(1.05);
+}
+
+/* ── CARD BODY ── */
+.course-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ── COURSE TITLE ── */
+.course-body h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── TEACHER ── */
+.teacher {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0 0 0.4rem 0;
+}
+
+/* ── DESCRIPTION ── */
+.desc {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0 0 0.6rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── PRICE ── */
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 0.65rem 0;
+}
+
+/* ── BATCH SELECT ── */
+.batch-select {
+  width: 100%;
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  margin-bottom: 0.55rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.batch-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  background-color: #fff;
+}
+
+/* ── BATCH DETAILS ── */
+.course-body > p {
+  font-size: 0.76rem;
+  color: #64748b;
+  margin: 0 0 0.22rem 0;
+  line-height: 1.4;
+}
+
+.course-body > p:last-of-type {
+  font-size: 0.78rem;
+  color: #f59e0b;
+  font-weight: 500;
+  margin: 0;
+  flex-grow: 1;
+  padding-bottom: 0.75rem;
+}
+
+/* ── BUTTONS ── */
+.wishlist-btn,
+.course-body > button {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+  text-align: center;
+  display: block;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.wishlist-btn {
+  background-color: #fff0f0;
+  color: #c0392b;
+  border: 1px solid #fccaca;
+  margin-bottom: 0.4rem;
+}
+
+.wishlist-btn:hover:not(:disabled) {
+  background-color: #ffe4e4;
+  transform: scale(0.98);
+}
+
+.course-body > button:not(.wishlist-btn) {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.course-body > button:not(.wishlist-btn):hover:not(:disabled) {
+  background-color: #1d4ed8;
+  transform: scale(0.98);
+}
+
+.course-body > button:disabled,
+.wishlist-btn:disabled {
+  background-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border-color: transparent !important;
+  cursor: not-allowed !important;
+  opacity: 1;
+  transform: none !important;
+}
+
+/* ── EMPTY STATE ── */
+.courses-grid > p {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  background: #f1f5f9;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 599px) {
+  .courses-wrapper {
+    padding: 1rem 0.75rem;
+  }
+  .title {
+    font-size: 1.25rem;
+  }
+  .image-box {
+    height: 130px;
+  }
+  .image-box img {
+    width: 75px;
+    height: 75px;
+  }
+  .course-body {
+    padding: 0.85rem 0.9rem 1rem;
+  }
+  .course-body h3 {
+    font-size: 0.9rem;
+  }
+  .price {
+    font-size: 1rem;
+  }
+}
+
+/* ═══════════════════════════════════════
+   TOAST NOTIFICATIONS
+═══════════════════════════════════════ */
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1e293b;
+  pointer-events: all;
+  cursor: pointer;
+  animation: toastSlideIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Toast icon bubble */
+.toast-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.toast-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+/* ── Toast variants ── */
+.toast--success {
+  border-left: 4px solid #10b981;
+  background: #f0fdf9;
+  border-color: #a7f3d0;
+  border-left-color: #10b981;
+}
+
+.toast--success .toast-icon {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.toast--error {
+  border-left: 4px solid #ef4444;
+  background: #fff8f8;
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+}
+
+.toast--error .toast-icon {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.toast--warning {
+  border-left: 4px solid #f59e0b;
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+}
+
+.toast--warning .toast-icon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.toast--info {
+  border-left: 4px solid #3b82f6;
+  background: #f0f7ff;
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+}
+
+.toast--info .toast-icon {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* ── Mobile toasts ── */
+@media (max-width: 480px) {
+  .toast-container {
+    top: auto;
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+  }
+
+  .toast {
+    min-width: unset;
+    max-width: 100%;
+    animation-name: toastSlideUp;
+  }
+
+  @keyframes toastSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
